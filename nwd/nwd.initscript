@@ -20,7 +20,7 @@
 DESC="Network Daemon"
 EXEC=/usr/bin/network-daemon
 PIDFILE=/var/run/network-daemon.pid
-OPTS="+RTS -F1 -G1"
+OPTS=""
 
 set -e
 
