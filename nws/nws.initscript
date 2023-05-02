@@ -22,7 +22,7 @@
 DESC="Network Slave"
 EXEC=/usr/bin/network-slave
 PIDFILE=/var/run/network-slave.pid
-OPTS=""
+OPTS="+RTS -F1 -G1"
 
 do_start() {
     start-stop-daemon --start --quiet --oknodo --background \
