@@ -211,8 +211,4 @@ initBridgedFiltering bridge interface = configGetBridgeFiltering >>= \x -> when 
 
 configGetBridgeFiltering :: IO (Bool)
 configGetBridgeFiltering = do
-    (_, enableFiltering,_) <- readProcessWithExitCode_closeFds "db-read-dom0" [path] []
-    if ((strip enableFiltering) == "true")
-       then return True
-       else return False
-    where path = "/" ++ eCONFIG_BRIDGE_FILTERING
+    return True
