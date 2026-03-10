@@ -189,14 +189,21 @@ updateNetworkSlaveDomstore domid uuid = do
 
 initializeNetworkSlave appState dbusid domid uuid args = do
     updateNetworkSlaveDomstore domid uuid
+    info $ "Check A"
     nws <- initNetworkSlave appState dbusid domid uuid
+    info $ "Check B"
     liftIO $ updateNwsState appState uuid Initialized
+    info $ "Check C"
     notifyComCitrixXenclientNetworkdomainNotifyBackendStateChanged backendObj eNDVM_STATUS_STARTED
+    info $ "Check D"
 
     addSlaveBackendVifsToNetworks domid
+    info $ "Check E"
 
     dom0Network  <- fromMaybe "" <$> getDom0Network
+    info $ "Check F"
     when (dom0Network `elem` nws) $ setupDom0Networking appState dom0Network
+    info $ "check G"
 
     where backendObj = fromString $ networkBackendObj uuid
 
